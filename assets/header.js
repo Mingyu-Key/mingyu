@@ -1,15 +1,15 @@
 /* ============================================================
    动态注入：顶部导航 + 底部 footer + 回到顶部按钮
-   通过 data-page="index|op|purchase|assistant|finance|cs|shared|contact"
+   通过 data-page 标记当前页
    标记当前页（works 下拉的子项也用同样标识）
    ============================================================ */
 
 (function () {
   'use strict';
 
-  // 主导航: 首页 / 作品(下拉) / 联系
   const NAV_ITEMS = [
     { id: 'index',   label: '首页', href: 'index.html' },
+    { id: 'cases', label: '项目案例', href: 'cases.html' },
     {
       id: 'works',
       label: '作品',
@@ -71,7 +71,8 @@
                 </div>
               `;
             }
-            return `<a class="nav__link ${item.id === active ? 'is-active' : ''}" href="${item.href}">${item.label}</a>`;
+            const current = item.id === active;
+            return `<a class="nav__link${current ? ' is-active' : ''}" href="${item.href}"${current ? ' aria-current="page"' : ''}>${item.label}</a>`;
           }).join('')}
         </nav>
         <a class="nav__cta" href="contact.html">合作咨询 →</a>

@@ -1,0 +1,17 @@
+.hero-ai-motion {
+  justify-self: center;
+  width: 100%;
+  max-width: 610px;
+}
+
+.hero-ai-motion video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+
+.hero-ai-motion button {
+  display: block;
+  width: 100%;
+}
